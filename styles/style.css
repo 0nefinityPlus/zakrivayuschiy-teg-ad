@@ -162,3 +162,131 @@
 .filter-blur label {
   text-wrap: nowrap;
 }
+
+.section_button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: 8px;
+  margin-block-end: 25px;
+  margin-inline-end: 25px;
+  align-items: center;
+  align-content: center;
+}
+
+.card__icon-button {
+  display: flex;
+  padding: 0;
+  flex-wrap: wrap;
+  width: 39px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  background-color: transparent;
+  outline: 0;
+  border: 0;
+  transition: border 0.3s ease;
+}
+
+svg.like-icon {
+  display: grid;
+  position: relative;
+  outline: 0;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+}
+
+.card__like-button {
+  inline-size: 130px;
+  block-size: 38px;
+  flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  border: var(--outline-main);
+}
+
+.save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin: auto;
+  text-wrap: nowrap;
+  padding-block-start: 15px;
+  padding-block-end: 15px;
+  padding-inline-start: 20px;
+  padding-inline-end: 20px;
+  gap: 8px;
+  margin-top: 52px;
+  margin-bottom: 100px;
+  border: var(--outline-main);
+}
+
+.button {
+  transition: box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--background-color);
+}
+
+.button:focus { 
+  outline: none; 
+}
+
+.button:focus-visible {
+  box-shadow: 2px 2px 0 var(--accent-color); 
+}
+
+.card__icon-button:focus {
+  outline: 0;
+}
+
+.card__icon-button:focus-visible {
+  border: 2px solid #000;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent-color);
+  transform: scaleX(0);
+  transition: transform 0.5s ease-in-out;
+  transform-origin: left;
+}
+
+.button:hover::before {
+  transform: scaleX(1);
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+.floppy {
+  width: 28px;
+}
+
+.button__text,
+.floppy {
+  position: relative;
+  mix-blend-mode: difference;
+  color: var(--accent-color-text);
+  z-index: 2;
+  font-size: 0.875rem;
+  align-items: center;
+  line-height: var(--line-height-text-botton);
+  text-transform: uppercase;
+  align-self: center;
+}
+
+@supports (font-variation-settings: normal) {
+  .like-icon,
+  .button__text {
+    font-family: var(--variable-font), fantasy;
+  }
+}
