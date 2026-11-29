@@ -90,3 +90,75 @@
 .text:not(:last-child) {
   margin-block-end: var(--margin-block-end);
 }
+
+.card_section {
+  position: relative;
+}
+
+.card__image {
+  object-position: center center;
+  object-fit: cover;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.filter-grayscale img {
+  filter: grayscale(0.7);
+}
+
+.filter-opacity img {
+  filter: opacity(0.8);
+}
+
+.filter-mix img {
+  filter: invert(0.7) contrast(1) brightness(100%);
+} 
+
+.filter-contrast img {
+  filter: contrast(20%);
+}
+
+.filter-invert img {
+  filter: invert(0.7);
+}
+
+.filter-sepia img {
+  filter: sepia(80%);
+}
+
+.filter-blur img {
+  filter: blur(0.2rem);
+}
+
+.filter-hue-rotate img {
+  filter: hue-rotate(0.5turn);
+}
+
+.watermark {
+  font-family: var(--variable-font), var(--system-font);
+  opacity: 50%;
+  font-size: 0.875rem;
+  position: absolute;
+  inset-inline-end: clamp(0.75rem, 0.4859rem + 1.1268vw, 1.5rem);
+  inset-block-start: clamp(1.5rem, 1.4778rem + 0.0946vw, 1.563rem);
+  text-shadow:
+  -1px 0 var(--background-color), 
+  0 1px var(--background-color), 
+  1px 0 var(--background-color), 
+  0 -1px var(--background-color);
+  mix-blend-mode: hard-light;
+  z-index: 1;
+}
+
+@supports ((text-stroke: 1px var(--background-color)) or (-webkit-text-stroke: 1px var(--background-color))) {
+  .watermark {
+    -webkit-text-stroke: 1px var(--background-color);
+    text-stroke: 1px var(--background-color);
+    text-shadow: none;
+  }
+}
+
+.filter-blur label {
+  text-wrap: nowrap;
+}
