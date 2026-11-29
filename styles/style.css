@@ -57,3 +57,36 @@
     font-family: var(--variable-font), fantasy;
   }
 }
+
+.card_list {
+  display: flex;
+  max-inline-size: 100%;
+  flex-direction: column;
+  gap: var(--gap-card);
+}
+
+.card_block {
+  flex-direction: column;
+  min-inline-size: 100%;
+  background-color: var(--background-color);
+  border: var(--outline-main);
+}
+
+.card_title {
+  font-size: inherit;
+  padding-block-start: 4px;
+  padding-block-end: 6px;
+  padding-inline: 10px;
+  font-variation-settings: 'wght' var(--fweight-title, 700);
+  border-bottom: var(--outline-main);
+}
+
+.card_text {
+  padding: var(--padding-text); 
+  line-height: var(--line-height-text);
+  border-block-start: var(--outline-main);
+}
+
+.text:not(:last-child) {
+  margin-block-end: var(--margin-block-end);
+}
