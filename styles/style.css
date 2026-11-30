@@ -407,3 +407,27 @@ dialog::backdrop {
   color: var(--accent-color-text);
   z-index: 2;
 }
+
+@media (width >= 376px) {
+  .page {
+    max-inline-size: 700px;
+  }
+
+  .save {
+    white-space: nowrap;
+    flex-direction: row;
+  }
+
+  svg.floppy {
+    width: 21px;
+  }
+
+  .dialog {
+    padding-inline-start: 32px;
+    padding-inline-end: 32px;
+  }
+
+  .dialog-button {
+    min-inline-size: 293px;
+  }
+}
